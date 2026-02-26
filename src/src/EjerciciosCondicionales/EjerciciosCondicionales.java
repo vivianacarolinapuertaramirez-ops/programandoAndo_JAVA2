@@ -177,37 +177,199 @@ public class EjerciciosCondicionales {
         }
         if(Ejercicios==2){
             //Inicio Desarrollo Ejercicio 2
+            System.out.println("Ingrese un nùmero para determinar si es par o impar: ");
+            int num = lector.nextInt();
+            if (num % 2 == 0){
+                System.out.println("El nùmero es par");
+            }else {
+                System.out.println("El nùmero es impar");
+            }
         }
 
         if(Ejercicios==3){
             //Inicio Desarrollo Ejercicio 3
+            System.out.print("Ingrese su edad: ");
+            int edad = lector.nextInt();
+
+            if (edad < 0) {
+                System.out.println("Edad inválida");
+            } else if (edad >= 18) {
+                System.out.println("Puede ingresar");
+            } else {
+                System.out.println("Acceso denegado");
+            }
         }
         if(Ejercicios==4){
             //Inicio Desarrollo Ejercicio 4
+            System.out.print("Ingrese el primer número: ");
+            double num1 = lector.nextDouble();
+
+            System.out.print("Ingrese el segundo número: ");
+            double num2 = lector.nextDouble();
+
+            // Pedir el operador
+            System.out.print("Ingrese el operador (+, -, *, /): ");
+            char operador = lector.next().charAt(0);
+
+            double resultado;
+
+            switch (operador) {
+                case '+':
+                    resultado = num1 + num2;
+                    System.out.println("Resultado: " + resultado);
+                break;
+
+                case '-':
+                    resultado = num1 - num2;
+                    System.out.println("Resultado: " + resultado);
+                break;
+
+                case '*':
+                    resultado = num1 * num2;
+                    System.out.println("Resultado: " + resultado);
+                break;
+
+                case '/':
+                    if (num2 == 0) {
+                        System.out.println("Error: No se puede dividir entre cero");
+                    } else {
+                        resultado = num1 / num2;
+                        System.out.println("Resultado: " + resultado);
+                    }
+                    break;
+
+                default:
+                    System.out.println("Operador no válido");
+            }
         }
         if(Ejercicios==5){
             //Inicio Desarrollo Ejercicio 5
+            System.out.print("Ingrese un año: ");
+            int año = lector.nextInt();
+
+            if ((año % 4 == 0 && año % 100 != 0) || (año % 400 == 0)) {
+                System.out.println("El año es bisiesto");
+            } else {
+                System.out.println("El año no es bisiesto");
+            }
         }
         if(Ejercicios==6){
             //Inicio Desarrollo Ejercicio 6
+            System.out.print("Ingrese una nota (0 - 100): ");
+            int nota = lector.nextInt();
+
+            if (nota < 0 || nota > 100) {
+                System.out.println("Nota inválida. Debe estar entre 0 y 100.");
+            } else if (nota >= 90) {
+                System.out.println("Excelente");
+            } else if (nota >= 80) {
+                System.out.println("Bueno");
+            } else if (nota >= 70) {
+                System.out.println("Aceptable");
+            } else if (nota >= 60) {
+                System.out.println("Insuficiente");
+            } else {
+                System.out.println("Reprobado");
+            }
         }
         if(Ejercicios==7){
             //Inicio Desarrollo Ejercicio 7
+            System.out.println("EJERCICIO 7 - Numero mayor entre tres  ");
+            System.out.println("Ingrese el primer numero");
+            int numeroA=lector.nextInt();
+            System.out.println("ingrese el Segundo Numero");
+            int numeroB= lector.nextInt();
+            System.out.println("ingrese el Tercer Numero");
+            int numeroC=lector.nextInt();
+
+            System.out.println("Determinado Numero Mayor");
+            System.out.println("Calculando");
+
+            if (numeroA>numeroB && numeroA>numeroC){
+                System.out.println("El Numero Mayor es A" +numeroA);
+            }
+            if (numeroB>numeroA && numeroB>numeroC){
+                System.out.println("El Numero Mayor es B"+numeroB);
+            }
+            if (numeroC>numeroA && numeroC>numeroB){
+                System.out.println("El Numero Mayor es C"+numeroC);
+            }
+            if (numeroA==numeroB||numeroC==numeroA||numeroB==numeroC){
+                System.out.println("hay mpate en los numeros");
+            }
         }
         if(Ejercicios==8){
             //Inicio Desarrollo Ejercicio 8
+            System.out.print("Ingrese el valor de la compra: ");
+            double compra = lector.nextDouble();
+
+            double descuento;
+            double porcentaje;
+
+            if (compra > 500000) {
+                porcentaje = 20;
+            } else if (compra > 200000) {
+                porcentaje = 15;
+            } else if (compra > 100000) {
+                porcentaje = 10;
+            } else {
+                porcentaje = 0;
+            }
+
+            descuento = compra * porcentaje / 100;
+            double total = compra - descuento;
+
+            System.out.println("Valor original: $" + compra);
+            System.out.println("Descuento aplicado: " + porcentaje + "%");
+            System.out.println("Valor final a pagar: $" + total);
+
         }
 
         if(Ejercicios==9){
             //Inicio Desarrollo Ejercicio 9
+            String usuarioCorrecto = "admin";
+            String contrasenaCorrecta = "1234";
+
+            System.out.print("Ingrese el usuario: ");
+            String usuario = lector.nextLine();
+
+            System.out.print("Ingrese la contraseña: ");
+            String contrasena = lector.nextLine();
+
+            if (usuario.equals(usuarioCorrecto) &&
+                    contrasena.equals(contrasenaCorrecta)) {
+
+                System.out.println("Bienvenido");
+
+            } else {
+                System.out.println("Credenciales incorrectas");
+            }
+
         }
         if(Ejercicios==10){
             //Inicio Desarrollo Ejercicio 10
-        }
+            System.out.print("Ingrese su peso en kilogramos: ");
+            double peso = lector.nextDouble();
 
+            System.out.print("Ingrese su altura en metros: ");
+            double altura = lector.nextDouble();
+
+            double imc = peso / (altura * altura);
+
+            System.out.println("Su IMC es: " + imc);
+
+            if (imc < 18.5) {
+                System.out.println("Clasificación: Bajo peso");
+            } else if (imc < 25) {
+                System.out.println("Clasificación: Normal");
+            } else if (imc < 30) {
+                System.out.println("Clasificación: Sobrepeso");
+            } else {
+                System.out.println("Clasificación: Obesidad");
+            }
+        }
         if (Ejercicios>10 || Ejercicios <=0){
             System.out.println("Ingreso un valor invalido");
-
         }
     }
 }
